@@ -1,0 +1,20 @@
+name: Gold 3m confirmation PineTS smoke test
+on:
+  push:
+    paths:
+      - 'samples/gold-breakout-3m-close-confirmed.pine'
+      - 'scripts/smoke-gold-3m-confirm.mjs'
+      - '.github/workflows/gold-3m-smoke.yml'
+  workflow_dispatch:
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - name: Verify amended Pine entry logic compiles and backtests
+        run: node --experimental-strip-types --expose-gc scripts/smoke-gold-3m-confirm.mjs
