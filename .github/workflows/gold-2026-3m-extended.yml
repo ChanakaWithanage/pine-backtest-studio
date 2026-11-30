@@ -1,0 +1,32 @@
+name: Gold 2026 3m confirmation through November tick supplement
+on:
+  push:
+    paths:
+      - 'scripts/extend-gold-3m-2026-ticks.mjs'
+      - '.github/workflows/gold-2026-3m-extended.yml'
+  workflow_dispatch:
+jobs:
+  validate-2026:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - name: Load archived Dukascopy 2026 Gold BID 1m bars
+        run: node scripts/fetch-gold-3m-research.mjs 2026
+      - name: Fill coverage through Nov 22 using published Dukascopy BID ticks
+        run: node --max-old-space-size=4096 scripts/extend-gold-3m-2026-ticks.mjs
+      - name: Compare 15m wick and 3m close-confirmed Gold signals through Nov 22
+        run: node --experimental-strip-types --expose-gc --max-old-space-size=5120 scripts/test-gold-3m-close-2019-2026.mjs 2026
+      - name: Archive extended 2026 comparison results
+        uses: actions/upload-artifact@v4
+        with:
+          name: gold-2026-nov-3m-confirmation
+          path: |
+            data/gold-3m-research/data-meta-2026.json
+            data/gold-3m-research/results/compare-3m-close-2026.csv
+            data/gold-3m-research/results/compare-3m-close-2026.json
+          if-no-files-found: error
