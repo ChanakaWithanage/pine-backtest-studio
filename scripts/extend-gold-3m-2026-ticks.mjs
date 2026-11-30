@@ -87,7 +87,7 @@ if(candle3.length<7000||candle15.length<1300||lastTick<Date.UTC(2026,10,15))
 if(Number(candle3[0].split(',')[0])<start||Number(candle15[0].split(',')[0])<start)throw Error('Supplement overlaps existing candles');
 await Promise.all([
   writeFile(folder+'xauusd-bid-m3-2026.csv',m3.ls.join('\n')+'\n'+candle3.join('\n')+'\n'),
-  writeFile(folder+'xauusd-bid-m15-2026.csv',m15.ls.join('\n')+'\n'+candle15.join('\n')
+  writeFile(folder+'xauusd-bid-m15-2026.csv',m15.ls.join('\n')+'\n'+candle15.join('\n')+'\n')
 ]);
 const raw=JSON.parse(await readFile(folder+'data-meta-2026.json','utf8'));
 const extra={
