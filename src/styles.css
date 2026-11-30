@@ -13,7 +13,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .rail-links{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:62px}
 .rail-link{width:43px;height:43px;display:grid;place-items:center;color:#7b8da4;border:0;background:transparent;border-radius:10px}
 .rail-link:hover{color:#e3f4f3;background:#1d2c3c}.rail-link.active{color:#46d6b9;background:#19352f;border-left:3px solid #47d3b6}
-.rail-github{margin-top:auto;margin-bottom:26px}
+.rail-source{margin-top:auto;margin-bottom:26px}
 .content-shell{flex:1;min-width:0}
 .topbar{height:75px;border-bottom:1px solid #223044;display:flex;align-items:center;justify-content:space-between;padding:0 36px;background:#101926}
 .brand{display:flex;align-items:center;gap:10px;color:#50d9bd}.brand strong{font-size:16px;letter-spacing:1.6px;color:#f2f5fb;font-weight:800}.brand strong span{color:#48d3b5}.brand small{border:1px solid #344356;border-radius:5px;color:#8191a5;font-size:9px;font-weight:700;letter-spacing:2px;padding:5px 7px;margin-left:1px}

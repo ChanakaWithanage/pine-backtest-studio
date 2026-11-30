@@ -4,10 +4,24 @@
   "version": "0.1.0",
   "type": "module",
   "license": "AGPL-3.0-only",
+  "files": [
+    "index.html",
+    "samples/",
+    "src/",
+    "tests/",
+    "tsconfig.json",
+    "vite.config.ts",
+    "scripts/download-gold.mjs",
+    "scripts/pack-source.mjs",
+    "scripts/prepare-hosted-history.mjs",
+    "scripts/prepare-sp500-history.mjs",
+    "scripts/prepare-wti-history.mjs"
+  ],
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/prepare-hosted-history.mjs && node scripts/prepare-wti-history.mjs && node scripts/prepare-sp500-history.mjs",
     "build": "tsc --noEmit && vite build",
+    "postbuild": "node scripts/pack-source.mjs",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "download:gold": "node scripts/download-gold.mjs"

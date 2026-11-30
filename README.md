@@ -29,11 +29,9 @@ A browser-based Pine Script strategy backtesting workspace. The **requested targ
 
 ## Run locally
 
-Requires Node.js 22+.
+Requires Node.js 22+. Extract the source archive from the studio's **Source code** link and run these commands in the extracted `package` directory.
 
 ~~~bash
-git clone https://github.com/ChanakaWithanage/pine-backtest-studio.git
-cd pine-backtest-studio
 npm install
 npm run dev
 ~~~
@@ -47,7 +45,7 @@ npm run test
 npm run build
 ~~~
 
-The compiled static site is in dist/. Cloudflare Pages: **Build command** npm run build, **output directory** dist, **Node version** 22.
+The compiled static site and its source archive are in dist/. Cloudflare Pages: **Build command** npm run build, **output directory** dist, **Node version** 22.
 
 ## Historical gold data: optional manual workflow
 
