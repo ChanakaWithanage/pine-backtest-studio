@@ -992,8 +992,11 @@ if showPreviewInput and barstate.islastconfirmedhistory
 bool bridgeNewExit = strategy.closedtrades > nz(strategy.closedtrades[1], 0)
 bool bridgeClosedLong = bridgeNewExit and strategy.closedtrades.size(strategy.closedtrades - 1) > 0
 bool bridgeClosedShort = bridgeNewExit and strategy.closedtrades.size(strategy.closedtrades - 1) < 0
-bool bridgeOpenLong = justOpened and posLong and not bridgeNewExit
-bool bridgeOpenShort = justOpened and not posLong and not bridgeNewExit
+// Publish the completed-candle ENTRY INTENT immediately when the 3m candle
+// confirms, rather than waiting another 3 minutes for Pine to recognize the
+// simulated market fill. The broker still determines the actual entry price.
+bool bridgeOpenLong = (confirm3mMode ? (canTrade and closeConfirmedLong and qtyLong > 0 and riskLong > 0) : (justOpened and posLong)) and not bridgeNewExit
+bool bridgeOpenShort = (confirm3mMode ? (canTrade and closeConfirmedShort and qtyShort > 0 and riskShort > 0) : (justOpened and not posLong)) and not bridgeNewExit
 bool bridgeCloseLong = bridgeClosedLong
 bool bridgeCloseShort = bridgeClosedShort
 
@@ -1027,8 +1030,8 @@ if bybitVisualSetup and barstate.isconfirmed and not na(time_close)
         bridgeAction := incomingAction
         bridgeSignalTime := int(time_close / 1000)
         if incomingAction == 1 or incomingAction == 2
-            bridgeDetailA := int(math.round(strategy.position_avg_price * 100.0))
-            bridgeDetailB := int(math.round((posLong ? slActiveLong : slActiveShort) * 100.0))
+            bridgeDetailA := int(math.round((confirm3mMode ? close : strategy.position_avg_price) * 100.0))
+            bridgeDetailB := int(math.round((confirm3mMode ? (incomingAction == 1 ? slLong : slShort) : (posLong ? slActiveLong : slActiveShort)) * 100.0))
         else
             int lastClosedIndex = strategy.closedtrades - 1
             bridgeDetailA := int(math.round(strategy.closedtrades.exit_price(lastClosedIndex) * 100.0))
