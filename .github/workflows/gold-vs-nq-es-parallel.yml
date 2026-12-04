@@ -1,0 +1,43 @@
+name: Parallel CME NQ ES GC yearly Gold breakout comparison
+on:
+  push:
+    paths:
+      - 'scripts/prepare-3futures-year.py'
+      - 'scripts/compare-gold-nq-es-year.mjs'
+      - '.github/workflows/gold-vs-nq-es-parallel.yml'
+  workflow_dispatch:
+jobs:
+  single-year:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        year: [2022, 2023, 2024, 2025, 2026]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          npm install --no-audit --no-fund
+          python -m pip install --disable-pip-version-check pandas numpy pyarrow
+      - name: Prepare 15-minute NQ ES and GC futures for requested year
+        env:
+          FUTURES_RESEARCH_YEAR: ${{ matrix.year }}
+        run: python scripts/prepare-3futures-year.py
+      - name: Run original gold breakout across all three CME futures for one year
+        env:
+          FUTURES_RESEARCH_YEAR: ${{ matrix.year }}
+        run: node --experimental-strip-types --expose-gc --max-old-space-size=5120 scripts/compare-gold-nq-es-year.mjs
+      - name: Archive annual futures comparison statistics
+        uses: actions/upload-artifact@v4
+        with:
+          name: futures-gold-nq-es-${{ matrix.year }}
+          path: |
+            data/futures-research/manifest.json
+            data/futures-research/results/futures-gold-original-${{ matrix.year }}.json
+            data/futures-research/results/futures-gold-original-${{ matrix.year }}.csv
+          if-no-files-found: error
