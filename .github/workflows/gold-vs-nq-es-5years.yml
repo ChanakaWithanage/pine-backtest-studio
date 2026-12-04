@@ -1,0 +1,34 @@
+name: Gold breakout across CME NQ ES GC 2022–2026
+on:
+  push:
+    paths:
+      - 'scripts/prepare-3futures-2022-2026.py'
+      - 'scripts/compare-gold-nq-es-2022-2026.mjs'
+      - '.github/workflows/gold-vs-nq-es-5years.yml'
+  workflow_dispatch:
+jobs:
+  cross-market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Python and Node dependencies
+        run: |
+          npm install --no-audit --no-fund
+          python -m pip install --disable-pip-version-check pandas numpy pyarrow
+      - name: Prepare verified 15-minute CME futures from historical one-minute archives
+        run: python scripts/prepare-3futures-2022-2026.py
+      - name: Run original Gold breakout on NQ ES and GC over five calendar years
+        run: node --experimental-strip-types --expose-gc --max-old-space-size=5120 scripts/compare-gold-nq-es-2022-2026.mjs
+      - name: Upload complete annual 3-asset futures research results
+        uses: actions/upload-artifact@v4
+        with:
+          name: gold-vs-nq-es-2022-2026
+          path: |
+            data/futures-research/manifest.json
+            data/futures-research/results/futures-gold-original-2022-2026.json
+            data/futures-research/results/futures-gold-original-2022-2026.csv
+          if-no-files-found: error
